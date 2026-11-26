@@ -1,7 +1,7 @@
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STUDIO = ROOT.parent / "basaltlabsapps-site"  # the studio site, checked out beside this one
-BETA = "https://testflight.apple.com/join/wJWjfs3D"
+STORE = "https://apps.apple.com/us/app/fuel-frame/id6815866005"
 
 def page(path, title, desc, current, body):
     nav = [("/#features", "Features", "features"), ("/plans/", "Plans", "plans"), ("/coaches/", "For coaches", "coaches"), ("/faq/", "FAQ", "faq")]
@@ -30,7 +30,7 @@ def page(path, title, desc, current, body):
     <a class="brand" href="/"><img src="/img/icon.png" alt="">Fuel &amp; Frame</a>
     <nav>
       {links}
-      <a class="btn" href="{BETA}">Join the beta</a>
+      <a class="btn" href="{STORE}">Download</a>
     </nav>
   </div>
 </header>
@@ -87,10 +87,10 @@ home = f"""<main>
         <span class="ring-chip"><i style="background: var(--fiber)"></i>Hydrate</span>
       </div>
       <div class="actions">
-        <a class="btn" href="{BETA}">Join the beta on TestFlight</a>
+        <a class="btn" href="{STORE}">Download on the App Store</a>
         <a class="btn ghost" href="/plans/">See plans</a>
       </div>
-      <p class="muted note">Coming soon to the App Store. Requires iOS 27 and, for the watch app, watchOS 27.</p>
+      <p class="muted note">On the App Store for iPhone and iPad. Requires iOS 27 and, for the watch app, watchOS 27.</p>
     </div>
     <div class="phones">
       {phone("workoutpicture", "The workout player: one exercise at a time with its demo and sets")}
@@ -180,9 +180,9 @@ home = f"""<main>
   <section class="tight">
     <div class="wrap">
       <div class="band accent">
-        <h2>Try it before everyone else.</h2>
-        <p class="sub">Fuel &amp; Frame is in public beta on TestFlight. Install it on your iPhone and tell us what you think.</p>
-        <div class="actions"><a class="btn" href="{BETA}">Join the beta</a></div>
+        <h2>Start today.</h2>
+        <p class="sub">Fuel &amp; Frame is on the App Store. Download it on your iPhone and pick the plan that fits you.</p>
+        <div class="actions"><a class="btn" href="{STORE}">Download on the App Store</a></div>
       </div>
     </div>
   </section>
@@ -246,8 +246,8 @@ plans_body = f"""<main>
     <div class="wrap">
       <div class="band">
         <h2>Not sure which plan?</h2>
-        <p class="sub">Join the beta and try the app first. You can change your plan from the app at any time; upgrades start straight away and downgrades at your next renewal, and your history always stays.</p>
-        <div class="actions"><a class="btn" href="{BETA}">Join the beta</a><a class="btn ghost" href="/faq/">Read the FAQ</a></div>
+        <p class="sub">Download the app and start with App Access. You can change your plan from the app at any time; upgrades start straight away and downgrades at your next renewal, and your history always stays.</p>
+        <div class="actions"><a class="btn" href="{STORE}">Download on the App Store</a><a class="btn ghost" href="/faq/">Read the FAQ</a></div>
       </div>
     </div>
   </section>
@@ -295,8 +295,7 @@ page("coaches/index.html", "For coaches — Fuel & Frame", "Coach your clients i
 
 # ---------- FAQ ----------
 faqs = [
-    ("Is Fuel &amp; Frame on the App Store?", f'Not yet — it\'s in public beta. <a href="{BETA}">Join the beta on TestFlight</a> to try it now; the App Store release is coming soon.'),
-    ("How do I join the beta?", f'Open <a href="{BETA}">the TestFlight link</a> on your iPhone, install TestFlight if you don\'t have it, then tap Accept and Install. You can send feedback from inside TestFlight or the app.'),
+    ("Where do I get Fuel &amp; Frame?", f'On the App Store: <a href="{STORE}">download Fuel &amp; Frame</a> on your iPhone or iPad. Plans are bought and managed through your Apple Account.'),
     ("Which devices does it work on?", "iPhone with iOS 27 or later, and Apple Watch with watchOS 27 for the watch app. It also runs on iPad, where wide screens get two columns."),
     ("Do I need a coach?", 'No. App Access is the full app on your own, with targets calculated for you. You can add a coach later — see <a href="/plans/">plans</a>.'),
     ("How much does it cost?", 'App Access is $14.99 a month; coached plans start at $24.99. See <a href="/plans/">plans</a> for everything each one includes.'),
@@ -310,20 +309,20 @@ fq = "\n".join("      <details><summary>" + q + "</summary><p>" + a + "</p></det
 faq_body = f"""<main class="wrap doc">
   <div class="eyebrow">FAQ</div>
   <h1>Questions and answers</h1>
-  <div class="callout">Try Fuel &amp; Frame now: <a href="{BETA}">join the public beta on TestFlight</a>.</div>
+  <div class="callout">Fuel &amp; Frame is on the App Store: <a href="{STORE}">download it now</a>.</div>
 {fq}
   <p class="muted" style="margin-top: 28px">Something else? See <a href="/support/">support</a> or email <a href="mailto:support@basaltlabsapps.com">support@basaltlabsapps.com</a>.</p>
 </main>"""
-page("faq/index.html", "FAQ — Fuel & Frame", "Questions and answers about Fuel & Frame: the beta, devices, plans, Apple Health, privacy and your account.", "faq", faq_body)
+page("faq/index.html", "FAQ — Fuel & Frame", "Questions and answers about Fuel & Frame: getting the app, devices, plans, Apple Health, privacy and your account.", "faq", faq_body)
 
 # ---------- Support and privacy: the same content as the studio site ----------
 def main_of(p):
     html = (STUDIO / p).read_text()
     return re.search(r"<main.*?</main>", html, re.S).group(0)
 support = main_of("fuel-and-frame/support/index.html").replace('<main class="doc">', '<main class="wrap doc">')
-support = support.replace("</main>", f"""  <h2>Beta</h2>
-  <h3>How do I join the beta?</h3>
-  <p>Open <a href="{BETA}">the TestFlight link</a> on your iPhone and tap Accept and Install.</p>
+support = support.replace("</main>", f"""  <h2>Getting the app</h2>
+  <h3>Where do I download Fuel &amp; Frame?</h3>
+  <p>On the App Store: <a href="{STORE}">download Fuel &amp; Frame</a> on your iPhone or iPad.</p>
 
   <h2>Contact</h2>
   <div class="card">
